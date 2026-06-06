@@ -1,0 +1,17 @@
+{
+  "name": "@mercedes-mcp/knowledge",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@mercedes-mcp/cbf-core": "workspace:*",
+    "@huggingface/transformers": "^3.0.0",
+    "minisearch": "^7.1.0"
+  }
+}

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Embedding cache. The real multilingual-e5 vectors are committed (see .cache/emb-*.json) so users
+# get a working server on clone — no heavy one-time embed. Only the dev-only HashEmbedder cache is ignored.
+.cache/dev-hash/
+
+# Downloaded embedding models
+.models/
+models/
+
+# Logs / env
+*.log
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+reference/
+
+# Internal design docs (brainstorm specs/plans) — kept locally, not published
+docs/superpowers/

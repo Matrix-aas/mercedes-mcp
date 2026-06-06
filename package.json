@@ -1,0 +1,22 @@
+{
+  "name": "mercedes-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "mercedes-mcp": "bun packages/server/src/cli.ts",
+    "test": "bun test"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14"
+  },
+  "dependencies": {
+    "@mercedes-mcp/cbf-core": "workspace:*",
+    "@mercedes-mcp/knowledge": "workspace:*"
+  }
+}

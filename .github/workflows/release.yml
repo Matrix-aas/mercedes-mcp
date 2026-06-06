@@ -1,0 +1,30 @@
+name: Release
+
+# Tag a commit `vX.Y.Z` (e.g. `git tag v1.0.0 && git push --tags`) to cut a release: tests gate it, then
+# a self-contained bundle of the committed tree (source + CBFs + e5 vectors + enrichment) is attached to
+# a GitHub Release. Users download it, run `bun install`, and `bun run mercedes-mcp serve` — no indexing.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - run: bun install --frozen-lockfile
+      - name: Test (gate the release)
+        run: bun test
+      - name: Build distributable bundle
+        run: git archive --format=tar.gz --prefix="mercedes-mcp-${GITHUB_REF_NAME}/" -o "mercedes-mcp-${GITHUB_REF_NAME}.tar.gz" HEAD
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mercedes-mcp-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true

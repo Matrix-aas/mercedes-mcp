@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - run: bun install --frozen-lockfile
+      - name: Test (offline — HashEmbedder, no model, no network)
+        run: bun test
+      - name: Typecheck (strict + noUncheckedIndexedAccess)
+        run: |
+          for p in cbf-core knowledge server; do
+            echo "::group::typecheck $p"
+            (cd "packages/$p" && bunx tsc --noEmit)
+            echo "::endgroup::"
+          done
