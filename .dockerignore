@@ -1,0 +1,28 @@
+# Build context for the mercedes-mcp server image.
+# KEEP: packages/, cbf/, .cache/emb-*.json (corpus embeddings), .models/ (e5 weights),
+#       package.json, bun.lock, tsconfig*. These make the image self-contained.
+.git
+.github
+**/node_modules
+
+# Dev-only hash embedder cache (the real e5 cache .cache/emb-*.json is kept).
+.cache/dev-hash
+
+# Internal design docs / scratch / editor cruft — not needed at runtime.
+docs/superpowers
+reference
+scripts/_scratch_*
+.idea
+.vscode
+*.log
+.DS_Store
+**/.DS_Store
+
+# Secrets (committed .env.example is fine; real .env never ships).
+.env
+.env.*
+!.env.example
+
+# The Dockerfile itself + compose don't need to be in the image.
+Dockerfile
+.dockerignore
