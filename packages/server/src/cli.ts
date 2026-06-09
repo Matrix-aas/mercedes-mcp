@@ -229,7 +229,12 @@ export async function main(argv: string[]): Promise<void> {
           port = Number(portFlag);
           if (!Number.isInteger(port) || port <= 0 || port >= 65536) { log(`invalid --port: ${portFlag} (expected an integer 1-65535)`); process.exit(2); }
         }
-        await startHttp(port);
+        // --host overrides the safe localhost-only default. Needed when running inside a container
+        // where the reverse proxy reaches the server over the docker network (use --host 0.0.0.0).
+        // Falls back to MERCEDES_MCP_HTTP_HOST, then 127.0.0.1.
+        const hostFlag = flags.get("host");
+        const host = typeof hostFlag === "string" ? hostFlag : (process.env.MERCEDES_MCP_HTTP_HOST || "127.0.0.1");
+        await startHttp(port, host);
       } else {
         await startStdio();
       }
@@ -245,7 +250,7 @@ export async function main(argv: string[]): Promise<void> {
       log("mercedes-mcp <command>");
       log("  build-index            build the embedding cache (one-time, heavy; uses the real model)");
       log("  serve [--stdio]        run the MCP server over stdio (default)");
-      log("  serve --http [--port N]run the MCP server over Streamable HTTP (default port 8765)");
+      log("  serve --http [--port N] [--host H]  Streamable HTTP (default 127.0.0.1:8765; --host 0.0.0.0 to expose)");
       log("  list                   list ECUs (dev helper, offline)");
       log("  search <query>         search the corpus (dev helper, offline)");
       process.exit(cmd ? 2 : 0);

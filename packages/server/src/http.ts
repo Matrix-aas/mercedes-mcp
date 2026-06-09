@@ -51,6 +51,12 @@ export function createHttpServer(library: Library): Server {
     try {
       // host/port here are only for URL parsing of the path; the literal values are irrelevant.
       const url = new URL(req.url ?? "/", "http://localhost");
+      // Liveness probe — no MCP session required. Used by the container HEALTHCHECK and the
+      // Traefik load-balancer healthcheck so a crashed/still-loading server is taken out of rotation.
+      if (url.pathname === "/health") {
+        if (req.method === "GET" || req.method === "HEAD") { sendJson(res, 200, { status: "ok" }); return; }
+        sendJson(res, 405, { error: "Method not allowed" }); return;
+      }
       if (url.pathname !== "/mcp") { sendJson(res, 404, { error: "Not found" }); return; }
       const sessionId = req.headers["mcp-session-id"];
       const sid = Array.isArray(sessionId) ? sessionId[0] : sessionId;

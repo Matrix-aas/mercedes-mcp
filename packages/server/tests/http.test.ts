@@ -26,6 +26,12 @@ afterAll(() => {
   rmSync(cacheDir, { recursive: true, force: true });
 });
 
+test("GET /health -> 200 with {status:'ok'} (ops/Traefik healthcheck, no MCP session needed)", async () => {
+  const r = await fetch(`${base}/health`);
+  expect(r.status).toBe(200);
+  expect(await r.json()).toEqual({ status: "ok" });
+});
+
 test("unknown path -> 404", async () => {
   const r = await fetch(`${base}/nope`);
   expect(r.status).toBe(404);
